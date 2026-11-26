@@ -49,7 +49,7 @@ public class UsuarioService {
         this.validarEmailUnico(usuario);
 
         if (usuario.getId() == null) {
-            this.usuarioDAO.inserir(usuario);
+            usuario.setId(this.usuarioDAO.inserir(usuario));
             return;
         }
 

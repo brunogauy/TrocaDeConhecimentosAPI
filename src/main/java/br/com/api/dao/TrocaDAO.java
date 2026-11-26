@@ -54,12 +54,15 @@ public class TrocaDAO extends MysqlDAO {
         return null;
     }
 
-    public void inserir(Troca troca) {
+    /**
+     * Insere a troca e devolve o id gerado pelo banco.
+     */
+    public Long inserir(Troca troca) {
         String sql =
                 "INSERT INTO trocas (usuario_oferecendo_id, usuario_interessado_id, habilidade_id) "
                         + "VALUES (?, ?, ?)";
         try {
-            super.executarUpdate(
+            return super.executarInsert(
                     sql,
                     troca.getUsuarioOferecendoId(),
                     troca.getUsuarioInteressadoId(),

@@ -55,7 +55,7 @@ public class TrocaService {
         this.validarUsuariosDiferentes(troca);
 
         if (troca.getId() == null) {
-            this.trocaDAO.inserir(troca);
+            troca.setId(this.trocaDAO.inserir(troca));
             return;
         }
 

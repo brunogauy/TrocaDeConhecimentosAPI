@@ -56,10 +56,13 @@ public class UsuarioDAO extends MysqlDAO {
         return null;
     }
 
-    public void inserir(Usuario usuario) {
+    /**
+     * Insere o usuario e devolve o id gerado pelo banco.
+     */
+    public Long inserir(Usuario usuario) {
         String sql = "INSERT INTO usuarios (nome, email) VALUES (?, ?)";
         try {
-            super.executarUpdate(sql, usuario.getNome(), usuario.getEmail());
+            return super.executarInsert(sql, usuario.getNome(), usuario.getEmail());
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inserir.", e);
         }

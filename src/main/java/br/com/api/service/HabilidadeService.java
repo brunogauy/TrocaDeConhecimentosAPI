@@ -49,7 +49,7 @@ public class HabilidadeService {
         this.validarNomeUnico(habilidade);
 
         if (habilidade.getId() == null) {
-            this.habilidadeDAO.inserir(habilidade);
+            habilidade.setId(this.habilidadeDAO.inserir(habilidade));
             return;
         }
 

@@ -56,10 +56,13 @@ public class HabilidadeDAO extends MysqlDAO {
         return null;
     }
 
-    public void inserir(Habilidade habilidade) {
+    /**
+     * Insere a habilidade e devolve o id gerado pelo banco.
+     */
+    public Long inserir(Habilidade habilidade) {
         String sql = "INSERT INTO habilidades (nome) VALUES (?)";
         try {
-            super.executarUpdate(sql, habilidade.getNome());
+            return super.executarInsert(sql, habilidade.getNome());
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inserir habilidade.", e);
         }

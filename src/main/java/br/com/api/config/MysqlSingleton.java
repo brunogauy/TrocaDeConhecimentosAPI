@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 /**
  * Singleton de conexao com o MySQL.
@@ -60,5 +61,24 @@ public class MysqlSingleton {
             }
             return ps.executeUpdate();
         }
+    }
+
+    /**
+     * Executa um INSERT e devolve o id gerado pelo banco (AUTO_INCREMENT).
+     */
+    public Long executarInsert(String sql, Object... parametros) throws SQLException {
+        Connection conn = this.obterConexao();
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            for (int i = 0; i < parametros.length; i++) {
+                ps.setObject(i + 1, parametros[i]);
+            }
+            ps.executeUpdate();
+            try (ResultSet chaves = ps.getGeneratedKeys()) {
+                if (chaves.next()) {
+                    return chaves.getLong(1);
+                }
+            }
+        }
+        return null;
     }
 }

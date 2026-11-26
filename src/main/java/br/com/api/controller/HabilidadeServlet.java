@@ -56,7 +56,7 @@ public class HabilidadeServlet extends BaseServlet {
             }
 
             this.habilidadeService.salvar(habilidade);
-            this.responder(resp, HttpServletResponse.SC_CREATED, habilidade);
+            this.responder(resp, HttpServletResponse.SC_CREATED, this.habilidadeService.buscarPorId(habilidade.getId()));
         } catch (JsonParseException e) {
             this.responderErro(resp, HttpServletResponse.SC_BAD_REQUEST, "JSON invalido.");
         } catch (IllegalArgumentException e) {
