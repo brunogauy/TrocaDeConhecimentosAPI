@@ -37,7 +37,7 @@
   </dependencies>
 
   <build>
-    <finalName>api</finalName>
+    <finalName>ROOT</finalName>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
